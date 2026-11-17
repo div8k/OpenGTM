@@ -14,11 +14,11 @@ their own install path, described below.
 First, get the code:
 
 ```bash
-git clone https://github.com/<owner>/open-gtm.git
+git clone https://github.com/<owner>/OpenGTM.git
 ```
 
 ```bash
-cd open-gtm
+cd OpenGTM
 ```
 
 ---

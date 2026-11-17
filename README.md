@@ -26,11 +26,11 @@ posts, books, or spends anything unless you have explicitly allowed it.
 ### Use it in Claude Code (2 minutes)
 
 ```bash
-git clone https://github.com/<owner>/open-gtm.git
+git clone https://github.com/<owner>/OpenGTM.git
 ```
 
 ```bash
-cd open-gtm && scripts/install-claude-code.sh --personal
+cd OpenGTM && scripts/install-claude-code.sh --personal
 ```
 
 Start a new Claude Code session and type `/open-gtm`, or just ask a GTM question.
