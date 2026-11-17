@@ -14,7 +14,7 @@ their own install path, described below.
 First, get the code:
 
 ```bash
-git clone https://github.com/<owner>/OpenGTM.git
+git clone https://github.com/div8k/OpenGTM.git
 ```
 
 ```bash
@@ -82,8 +82,8 @@ To update later, pull the repository and re-run the install script with `--force
    The command validates the skill first and refuses to package private data,
    `.env` files, or anything that looks like a secret.
 
-   You can also download the ZIP from a GitHub release or from the latest CI run
-   (artifact `open-gtm-skill`).
+   You can also download the ZIP from the latest CI run on
+   https://github.com/div8k/OpenGTM/actions (artifact `open-gtm-skill`).
 
 2. Make sure **code execution** ("Code execution and file creation") is turned on
    in your Claude settings. Custom skills require it.

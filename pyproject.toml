@@ -20,6 +20,10 @@ classifiers = [
 # on Windows, where the operating system does not.
 dependencies = ["tzdata>=2024.1; sys_platform == 'win32'"]
 
+[project.urls]
+Homepage = "https://github.com/div8k/OpenGTM"
+Issues = "https://github.com/div8k/OpenGTM/issues"
+
 [project.optional-dependencies]
 # Only for evals/run_model_evals.py (paid model-based evaluation).
 evals = ["anthropic>=1.0,<2"]

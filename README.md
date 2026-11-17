@@ -1,5 +1,7 @@
 # OpenGTM
 
+[![ci](https://github.com/div8k/OpenGTM/actions/workflows/ci.yml/badge.svg)](https://github.com/div8k/OpenGTM/actions/workflows/ci.yml)
+
 **An open-source GTM assistant for founders and local businesses: plan campaigns,
 write in your voice, find relevant creators, prepare sales work, and learn from
 results.**
@@ -26,7 +28,7 @@ posts, books, or spends anything unless you have explicitly allowed it.
 ### Use it in Claude Code (2 minutes)
 
 ```bash
-git clone https://github.com/<owner>/OpenGTM.git
+git clone https://github.com/div8k/OpenGTM.git
 ```
 
 ```bash
