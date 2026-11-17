@@ -1,0 +1,26 @@
+# Private state and caches: never commit
+.open-gtm/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+raw/
+cache/
+
+# Build output
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+
+# Evaluation output (may contain model answers about scenarios)
+evals/results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

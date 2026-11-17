@@ -1,0 +1,261 @@
+{
+  "schema_version": "1",
+  "generated_from": "OPEN_GTM blueprint source register (2026-11-16)",
+  "license": "Original summaries and annotations: CC BY 4.0 (see DATA_LICENSE.md). Linked third-party content is not licensed here.",
+  "status_note": "Seed register only: excerpt-reviewed pages, not pipeline-accepted sources.",
+  "tools": [
+    {
+      "id": "hubspot-crm",
+      "name": "HubSpot CRM",
+      "official_url": "https://www.hubspot.com/products/crm",
+      "category": "crm",
+      "job_to_be_done": "Track contacts, companies, and deals",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "A spreadsheet with one row per contact and a stage column",
+      "source_ids": [
+        "seed-032"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "pipedrive",
+      "name": "Pipedrive",
+      "official_url": "https://www.pipedrive.com",
+      "category": "crm",
+      "job_to_be_done": "Manage a visual sales pipeline",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "A spreadsheet or board with stage columns",
+      "source_ids": [
+        "seed-033"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "official_url": "https://www.apollo.io",
+      "category": "prospect_discovery",
+      "job_to_be_done": "Find and contact prospects that match an ICP",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Manual research from company sites and public profiles",
+      "source_ids": [
+        "seed-039"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "official_url": "https://www.clay.com",
+      "category": "enrichment",
+      "job_to_be_done": "Research and enrich account lists with workflows",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Manual account research briefs",
+      "source_ids": [
+        "seed-018",
+        "seed-019",
+        "seed-020"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "official_url": "https://buffer.com/publish",
+      "category": "social_publishing",
+      "job_to_be_done": "Schedule social posts",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Each platform's native scheduler",
+      "source_ids": [
+        "seed-036"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "official_url": "https://posthog.com/product-analytics",
+      "category": "analytics",
+      "job_to_be_done": "Measure funnels, retention, and paths in a product",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Event counts from the app database or spreadsheet cohorts",
+      "source_ids": [
+        "seed-035"
+      ],
+      "verification_level": "official-page-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "tiktok-one",
+      "name": "TikTok One",
+      "official_url": "https://ads.us.tiktok.com/resources/help/article/how-to-find-creators-who-work-with-tiktok-one",
+      "category": "creator_discovery",
+      "job_to_be_done": "Find and work with TikTok creators",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Public search of TikTok and creator portfolios",
+      "source_ids": [
+        "seed-042",
+        "seed-046"
+      ],
+      "verification_level": "documentation-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "instagram-creator-marketplace",
+      "name": "Instagram creator marketplace",
+      "official_url": "https://about.fb.com/news/2024/02/creator-marketplace-for-brands-and-creators-to-collaborate-on-instagram",
+      "category": "creator_discovery",
+      "job_to_be_done": "Find Instagram creators by creator and audience attributes",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Public search and hashtag or location browsing",
+      "source_ids": [
+        "seed-043"
+      ],
+      "verification_level": "documentation-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "collabstr",
+      "name": "Collabstr",
+      "official_url": "https://help.collabstr.com/en/article/how-to-search-for-influencers-1ahxs4u",
+      "category": "creator_discovery",
+      "job_to_be_done": "Find creators by niche, location, platform, and package price",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Public search and local creator portfolios",
+      "source_ids": [
+        "seed-044"
+      ],
+      "verification_level": "documentation-reviewed",
+      "hands_on_evidence": null
+    },
+    {
+      "id": "modash",
+      "name": "Modash",
+      "official_url": "https://help.modash.io/en/articles/5688853-find-the-perfect-match-using-search-filters",
+      "category": "creator_discovery",
+      "job_to_be_done": "Filter creators by creator location and audience location separately",
+      "target_user": null,
+      "relevant_features": [],
+      "pricing_url": null,
+      "pricing_checked_at": null,
+      "price": null,
+      "currency": null,
+      "billing_basis": null,
+      "known_limits": [
+        "Pricing, plans, and access not verified; check the official page before recommending a purchase"
+      ],
+      "integrations_verified": [],
+      "access_requirements": null,
+      "no_tool_alternative": "Ask shortlisted creators for a media kit with audience geography",
+      "source_ids": [
+        "seed-045"
+      ],
+      "verification_level": "documentation-reviewed",
+      "hands_on_evidence": null
+    }
+  ]
+}

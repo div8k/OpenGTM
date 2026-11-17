@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-gtm.invalid/schemas/creator.schema.json",
+  "title": "Creator",
+  "description": "Private roster record. Never part of the public corpus. Null means unknown; an absent field means not collected; zero means observed zero.",
+  "x-schema-version": "1",
+  "type": "object",
+  "required": [
+    "id",
+    "profiles",
+    "creator_location",
+    "audience_geography",
+    "uncertainties"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "public_business_contact_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "niche": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "creator_location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "creator_location_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audience_geography": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "audience_data_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "languages_evidenced": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "portfolio_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sampled_content_count": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "metrics_observed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rates": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "amount",
+          "currency",
+          "date"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "date": {
+            "type": "string"
+          },
+          "includes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "rights": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "travel": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "availability": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "matching_scores": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "evidence_coverage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "campaign_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

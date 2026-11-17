@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-gtm"
+version = "0.1.0"
+description = "Optional toolkit for the OpenGTM skill: private business state, creator ranking, authorization with an audit log, and a resumable research pipeline."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "OpenGTM contributors" }]
+keywords = ["go-to-market", "sales", "marketing", "creators", "claude", "agent-skills"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+# The toolkit uses only the Python standard library. tzdata supplies timezone data
+# on Windows, where the operating system does not.
+dependencies = ["tzdata>=2024.1; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+# Only for evals/run_model_evals.py (paid model-based evaluation).
+evals = ["anthropic>=1.0,<2"]
+
+[project.scripts]
+open-gtm = "open_gtm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

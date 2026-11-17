@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-gtm.invalid/schemas/post.schema.json",
+  "title": "Post",
+  "description": "Minimal metadata and original analysis of a public post. Missing private metrics stay null. Null means unknown; an absent field means not collected; zero means observed zero.",
+  "x-schema-version": "1",
+  "type": "object",
+  "required": [
+    "id",
+    "permalink",
+    "platform",
+    "text_rights"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "permalink": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "linkedin",
+        "x",
+        "tiktok",
+        "instagram",
+        "youtube",
+        "threads",
+        "other"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "posted_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text_rights": {
+      "type": "string",
+      "enum": [
+        "not_stored",
+        "excerpt_only",
+        "user_supplied",
+        "licensed"
+      ]
+    },
+    "original_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hook_family": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "format": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "intended_audience": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "CTA": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proof_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "likes": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "replies": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "shares": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "views": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "follower_count_at_observation": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "metrics_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paid_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "organic",
+        "paid",
+        "unknown",
+        null
+      ]
+    },
+    "denominator_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outcome_evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

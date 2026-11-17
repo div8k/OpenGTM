@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-gtm.invalid/schemas/tool.schema.json",
+  "title": "Tool",
+  "description": "One distinct product. Several pages about it support one profile. Null means unknown; an absent field means not collected; zero means observed zero.",
+  "x-schema-version": "1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "official_url",
+    "category",
+    "job_to_be_done",
+    "no_tool_alternative",
+    "source_ids",
+    "verification_level"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "official_url": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "job_to_be_done": {
+      "type": "string"
+    },
+    "target_user": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relevant_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pricing_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pricing_checked_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "billing_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "known_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "integrations_verified": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "access_requirements": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "no_tool_alternative": {
+      "type": "string"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_level": {
+      "type": "string",
+      "enum": [
+        "directory-only",
+        "official-page-reviewed",
+        "documentation-reviewed",
+        "hands-on-tested"
+      ]
+    },
+    "hands_on_evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

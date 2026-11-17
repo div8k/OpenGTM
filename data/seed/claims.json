@@ -1,0 +1,401 @@
+{
+  "schema_version": "1",
+  "generated_from": "OPEN_GTM blueprint source register (2026-11-16)",
+  "license": "Original summaries and annotations: CC BY 4.0 (see DATA_LICENSE.md). Linked third-party content is not licensed here.",
+  "status_note": "Seed register only: excerpt-reviewed pages, not pipeline-accepted sources.",
+  "claims": [
+    {
+      "id": "c-views-vs-downloads",
+      "source_ids": [
+        "seed-001"
+      ],
+      "claim_text_paraphrased": "One UGC video reportedly reached about 49 million views while producing fewer than 100 downloads.",
+      "claim_kind": "self-report",
+      "metric": "views",
+      "value": 49000000,
+      "unit": "views",
+      "denominator": "downloads (fewer than 100)",
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "organic",
+      "self_reported": true,
+      "corroboration": [],
+      "conflicts": [
+        "c-cluely-ugc-process"
+      ],
+      "confidence_reason": "Founder's own report; no independent data.",
+      "valid_until": null,
+      "allowed_uses": [
+        "illustrate that reach and outcomes can diverge"
+      ]
+    },
+    {
+      "id": "c-cluely-ugc-process",
+      "source_ids": [
+        "seed-002"
+      ],
+      "claim_text_paraphrased": "The Cluely creator programme selected creators skilled at skits and talking-head video, developed repeatable formats, and gave successful creators more responsibility.",
+      "claim_kind": "self-report",
+      "metric": "views",
+      "value": 24000000,
+      "unit": "views",
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "organic",
+      "self_reported": true,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Operator account; no controlled evidence of causation.",
+      "valid_until": null,
+      "allowed_uses": [
+        "creative process inspiration"
+      ]
+    },
+    {
+      "id": "c-popsa-time-to-value",
+      "source_ids": [
+        "seed-003"
+      ],
+      "claim_text_paraphrased": "Popsa reportedly improved conversion after making its time-to-value clearer.",
+      "claim_kind": "self-report",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": true,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Reported in an interview; uplift size and method not independently verified.",
+      "valid_until": null,
+      "allowed_uses": [
+        "example of diagnosing conversion before buying traffic"
+      ]
+    },
+    {
+      "id": "c-founder-led-sales",
+      "source_ids": [
+        "seed-004"
+      ],
+      "claim_text_paraphrased": "Founders should do early selling themselves to learn how buyers describe the problem.",
+      "claim_kind": "opinion",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Investor guidance, widely echoed but not an experiment.",
+      "valid_until": null,
+      "allowed_uses": [
+        "early-stage sales advice"
+      ]
+    },
+    {
+      "id": "c-positioning-order",
+      "source_ids": [
+        "seed-006"
+      ],
+      "claim_text_paraphrased": "Positioning works best when derived from competitive alternatives, then differentiated capabilities, value, best-fit customers, and market category.",
+      "claim_kind": "opinion",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Author's framework from practice.",
+      "valid_until": null,
+      "allowed_uses": [
+        "positioning worksheet ordering"
+      ]
+    },
+    {
+      "id": "c-interest-cta",
+      "source_ids": [
+        "seed-008"
+      ],
+      "claim_text_paraphrased": "In the vendor's sample, cold emails asking about interest performed better than those asking for a specific meeting time.",
+      "claim_kind": "observation",
+      "metric": "meetings booked",
+      "value": null,
+      "unit": null,
+      "denominator": "304,174 emails from Gong customers; success = meeting booked within 10 days",
+      "period": "published 2020-05-27",
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Observational vendor data with selection and commercial bias; little method detail. Full page reviewed 2026-11-17 and scored below the acceptance bar.",
+      "valid_until": null,
+      "allowed_uses": [
+        "starting hypothesis for cold CTA tests"
+      ]
+    },
+    {
+      "id": "c-segment-open-source",
+      "source_ids": [
+        "seed-010"
+      ],
+      "claim_text_paraphrased": "Segment launched an open-source library on Hacker News and attracted early users from that audience.",
+      "claim_kind": "self-report",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "organic",
+      "self_reported": true,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Founder account.",
+      "valid_until": null,
+      "allowed_uses": [
+        "developer-product launch example"
+      ]
+    },
+    {
+      "id": "c-duolingo-serialized",
+      "source_ids": [
+        "seed-011"
+      ],
+      "claim_text_paraphrased": "Duolingo used serialized, character-led entertainment on TikTok and paid amplification of selected assets.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "mixed",
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Promotional case study published by the platform.",
+      "valid_until": null,
+      "allowed_uses": [
+        "example of recurring formats; separate paid and organic"
+      ]
+    },
+    {
+      "id": "c-dropbox-referral-steps",
+      "source_ids": [
+        "seed-012"
+      ],
+      "claim_text_paraphrased": "Dropbox grants referral rewards after the referred person completes specified onboarding steps.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Current documentation; says nothing about historical growth.",
+      "valid_until": null,
+      "allowed_uses": [
+        "referral design example"
+      ]
+    },
+    {
+      "id": "c-canva-community",
+      "source_ids": [
+        "seed-013"
+      ],
+      "claim_text_paraphrased": "Canva runs community groups, advocacy programmes, creators, and community labs.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Company's own page.",
+      "valid_until": null,
+      "allowed_uses": [
+        "community ecosystem example"
+      ]
+    },
+    {
+      "id": "c-notion-community",
+      "source_ids": [
+        "seed-014"
+      ],
+      "claim_text_paraphrased": "Notion's templates, ambassadors, and fans supported discovery and activation.",
+      "claim_kind": "self-report",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": true,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Interview with the company's own community leaders.",
+      "valid_until": null,
+      "allowed_uses": [
+        "community-led growth example"
+      ]
+    },
+    {
+      "id": "c-hook-first-person-for",
+      "source_ids": [
+        "seed-028"
+      ],
+      "claim_text_paraphrased": "Open LinkedIn posts with a first-person achievement hook.",
+      "claim_kind": "opinion",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "organic",
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [
+        "c-hook-first-person-against"
+      ],
+      "confidence_reason": "Practitioner opinion.",
+      "valid_until": null,
+      "allowed_uses": [
+        "hook variant to test"
+      ]
+    },
+    {
+      "id": "c-hook-first-person-against",
+      "source_ids": [
+        "seed-029"
+      ],
+      "claim_text_paraphrased": "Avoid opening LinkedIn posts with 'I'.",
+      "claim_kind": "opinion",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": "organic",
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [
+        "c-hook-first-person-for"
+      ],
+      "confidence_reason": "Practitioner opinion; the same post includes a first-person story example.",
+      "valid_until": null,
+      "allowed_uses": [
+        "hook variant to test"
+      ]
+    },
+    {
+      "id": "c-linkedin-authentic",
+      "source_ids": [
+        "seed-037"
+      ],
+      "claim_text_paraphrased": "Content built on real values, actions, and customer needs builds trust.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Platform's own marketing guidance.",
+      "valid_until": null,
+      "allowed_uses": [
+        "grounding for truthfulness rules"
+      ]
+    },
+    {
+      "id": "c-google-local-factors",
+      "source_ids": [
+        "seed-034"
+      ],
+      "claim_text_paraphrased": "Local results are mainly based on relevance, distance, and prominence (also called popularity); complete and accurate business information helps, and ranking cannot be paid for.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Official platform guidance; full page reviewed 2026-11-17.",
+      "valid_until": null,
+      "allowed_uses": [
+        "local checklist"
+      ]
+    },
+    {
+      "id": "c-creator-vs-audience-location",
+      "source_ids": [
+        "seed-042",
+        "seed-043",
+        "seed-044",
+        "seed-045"
+      ],
+      "claim_text_paraphrased": "Creator platforms filter on creator attributes and audience attributes separately; at least one separates creator location from audience location explicitly.",
+      "claim_kind": "platform documentation",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "period": null,
+      "geography": null,
+      "business_context": null,
+      "paid_or_organic": null,
+      "self_reported": false,
+      "corroboration": [],
+      "conflicts": [],
+      "confidence_reason": "Vendor and platform documentation; availability varies by plan and account.",
+      "valid_until": null,
+      "allowed_uses": [
+        "separate production fit from distribution fit"
+      ]
+    }
+  ]
+}

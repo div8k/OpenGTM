@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-gtm.invalid/schemas/claim.schema.json",
+  "title": "Claim",
+  "description": "A paraphrased claim mapped to its sources. Null means unknown; an absent field means not collected; zero means observed zero.",
+  "x-schema-version": "1",
+  "type": "object",
+  "required": [
+    "id",
+    "source_ids",
+    "claim_text_paraphrased",
+    "claim_kind",
+    "self_reported",
+    "corroboration",
+    "conflicts",
+    "confidence_reason",
+    "allowed_uses"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "claim_text_paraphrased": {
+      "type": "string",
+      "minLength": 10
+    },
+    "claim_kind": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "self-report",
+        "experiment",
+        "platform documentation",
+        "opinion",
+        "synthesis"
+      ]
+    },
+    "metric": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "denominator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "period": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geography": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paid_or_organic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "paid",
+        "organic",
+        "mixed",
+        null
+      ]
+    },
+    "self_reported": {
+      "type": "boolean"
+    },
+    "corroboration": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence_reason": {
+      "type": "string"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allowed_uses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

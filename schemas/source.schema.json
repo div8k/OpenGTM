@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-gtm.invalid/schemas/source.schema.json",
+  "title": "Source",
+  "description": "One unique document (global identity). Tags never create extra sources. Null means unknown; an absent field means not collected; zero means observed zero.",
+  "x-schema-version": "1",
+  "type": "object",
+  "required": [
+    "id",
+    "original_url",
+    "canonical_url",
+    "title",
+    "source_type",
+    "status",
+    "access_method",
+    "rights_status",
+    "business_types",
+    "topics",
+    "claim_ids"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "original_url": {
+      "type": "string"
+    },
+    "canonical_url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accessed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relevant_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "playbook",
+        "tool_profile",
+        "social_post",
+        "case_study",
+        "platform_documentation",
+        "research",
+        "interview",
+        "opinion",
+        "other"
+      ]
+    },
+    "discovery_query": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "fetched",
+        "excerpt_reviewed",
+        "accepted",
+        "rejected",
+        "blocked",
+        "unavailable",
+        "duplicate",
+        "stale"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geography": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "business_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "access_method": {
+      "type": "string",
+      "enum": [
+        "public_web",
+        "official_api",
+        "user_supplied",
+        "licensed",
+        "search_excerpt"
+      ]
+    },
+    "rights_status": {
+      "type": "string",
+      "enum": [
+        "link_and_summary_only",
+        "redistributable",
+        "user_licensed",
+        "unknown"
+      ]
+    },
+    "content_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duplicate_cluster": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "agent",
+        "human",
+        "agent_excerpt",
+        null
+      ]
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
