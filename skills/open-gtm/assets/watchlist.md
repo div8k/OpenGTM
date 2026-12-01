@@ -22,6 +22,15 @@ Only accounts the owner named or confirmed. Leave a cell empty when unknown.
 | --- | --- | --- | --- | --- |
 | | | | | |
 
+## Voices to watch (quote and comment opportunities)
+
+Accounts the target customers follow: industry voices, newsletters, communities,
+partners, customers who post. Not competitors.
+
+| Name | X handle | LinkedIn page or profile | Why they matter |
+| --- | --- | --- | --- |
+| | | | |
+
 ## Topics to track (trends)
 
 Words and phrases in this niche, including product categories and rival terms.
@@ -46,6 +55,12 @@ conversations, reviews, support emails, and calls; not marketing language.
 Words, accounts, or topics to ignore.
 
 -
+
+## Quote and reply settings
+
+- Daily amount that fits the owner's time (for example: 2 quotes, 5 replies):
+- How often a quote may mention the product (default: about one in three):
+- Topics never to quote or comment on:
 
 ## Reply settings
 

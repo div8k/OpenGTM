@@ -53,7 +53,7 @@ turned on. Full instructions for every surface, Windows, and per-project install
 - "I run a bakery in Brampton. Find relevant local creators within my budget and prepare outreach drafts."
 - "Here are last month's posts and sales results. What should we repeat, change, or stop?"
 - "Onboard me." — a guided setup in three short rounds: your business, your voice, and (optionally) what to monitor.
-- "Run my scan." — competitor posts, trends, and people on X and LinkedIn describing a problem you fix, with reply drafts.
+- "Run my scan." — posts to quote with your own angle, people and commenters on X and LinkedIn describing a problem you fix, competitor posts, and trends, with drafts for each.
 
 A single request ("write one X post about our CSV import") gets that post — no
 onboarding interview required.
@@ -80,9 +80,11 @@ onboarding interview required.
 | Review | What happened, what we can infer, what's unknown, what to change |
 | Today | A prioritized queue from recorded state |
 | Competitor monitoring | What named competitors posted on X and LinkedIn (launches, offers, claims, hiring), each linked, with a "so what" |
+| Quote or repost | Fresh posts your business can add something true to, scored 0–100, with your angle and a quote draft ("here's how we solve this" only where it fits) |
 | Problem signals | People publicly describing a problem you fix, scored 0–100 with the breakdown, plus helpful-first reply drafts |
+| Comments to engage with | Likely buyers in the comments of scanned posts, each linked to the comment and its post, with a reply draft (insight only under competitors' posts) |
 | Trends | Topics and complaints rising or falling, with counts, denominators, and a "directional only" flag when numbers are small |
-| Daily scan | All three in one morning digest, both platforms every run, a warning at the top if one couldn't be read, nothing surfaced twice |
+| Daily scan | All of it in one morning digest, both platforms every run, a warning at the top if one couldn't be read, nothing surfaced twice, sized to your time |
 
 Four fictional worked examples show the output style:
 [local bakery](skills/open-gtm/examples/local-bakery.md),
@@ -99,9 +101,14 @@ use when they have the problem), then ask "run my scan", or schedule it:
    otherwise web search (public LinkedIn search often lags; the digest says so).
 2. It checks both platforms every run. If one can't be read, the first line of
    the digest tells you why and how to fix it.
-3. You get one digest: people to reply to (70+), competitor activity, trends,
-   and worth-a-look items, each linked to the exact post.
-4. Every reply is a **draft**. OpenGTM never posts, replies, likes, follows,
+3. You get one digest, each item linked to the exact post or comment:
+   - **Quote or repost these** — posts you can add a real angle to, with drafts.
+   - **Reply to these** — posts from people describing a problem you fix.
+   - **Comments to engage with** — likely buyers in the comments, with drafts.
+   - **Competitor activity**, **trends**, and **worth a look**.
+4. It suggests how many to act on given your time, and when someone responds,
+   it helps you move them into a real sales conversation.
+5. Every quote and reply is a **draft**. OpenGTM never posts, replies, likes, follows,
    connects, or messages anyone.
 
 To run it every morning, ask Claude in the desktop app to "schedule my OpenGTM
@@ -167,10 +174,10 @@ Generated and checked numbers, not goals.
 
 | Area | State |
 | --- | --- |
-| Portable skill | Complete: `SKILL.md` (199 body lines) + 18 reference modules + 16 templates + 4 fictional examples. Passes `open-gtm validate` |
-| Toolkit | Working CLI, including `open-gtm watch` for monitoring; 102 unit tests passing locally (macOS, Python 3.12). CI runs Python 3.10–3.14 on Linux, plus Windows and macOS |
+| Portable skill | Complete: `SKILL.md` (201 body lines) + 18 reference modules + 16 templates + 4 fictional examples. Passes `open-gtm validate` |
+| Toolkit | Working CLI, including `open-gtm watch` for monitoring; 112 unit tests passing locally (macOS, Python 3.12). CI runs Python 3.10–3.14 on Linux, plus Windows and macOS |
 | Integrations | **None live.** No sending, CRM, scheduling, ad, or search connector is bundled; those steps are manual or import-based ([docs/connectors.md](docs/connectors.md)) |
-| Model-based evals | 42 scenarios defined; harness written. **Not yet run** — it needs API credentials and costs money ([evals/README.md](evals/README.md)) |
+| Model-based evals | 47 scenarios defined; harness written. **Not yet run** — it needs API credentials and costs money ([evals/README.md](evals/README.md)) |
 | Research corpus | Seed register: 46 pages excerpt-reviewed in the original blueprint pass (not counted as accepted). Pipeline pilot: 12 pages fetched, 4 agent-reviewed, **3 accepted**, 1 rejected, 8 pending ([research/CORPUS_STATUS.md](research/CORPUS_STATUS.md)) |
 | Corpus targets | 5,000 accepted sources / 1,000 tools / 3,000 playbooks — **not reached**; shortfalls of 4,997 / 999 / 3,000 ([research/BACKLOG.md](research/BACKLOG.md)) |
 

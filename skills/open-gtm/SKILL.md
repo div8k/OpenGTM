@@ -3,7 +3,7 @@ name: open-gtm
 description: GTM assistant for founders and local businesses. Onboarding, go-to-market plans, truthful posts, UGC and creators, sales outreach, and daily X/LinkedIn competitor and demand scans.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # OpenGTM
@@ -75,10 +75,12 @@ exist in Claude.
 | review | `references/measurement.md` | What happened, what it means, stop / continue / change |
 | today | `references/operating.md` | Prioritized queue, blocked items, approved actions, owner decisions |
 | watch-setup | `references/onboarding.md` ("Monitoring setup") | Saved watchlist: competitors, topics, problem phrases, schedule |
-| scan | `references/monitoring.md` | Daily digest: people to reply to, competitor activity, trends, with reply drafts |
+| scan | `references/monitoring.md` | Daily digest: posts to quote, people and comments to reply to, competitor activity, trends |
 | competitors | `references/monitoring.md` | What named competitors posted, and what it means for this business |
 | trends | `references/monitoring.md` | Topics and complaints rising or falling, with counts and denominators |
 | signals | `references/monitoring.md` | Scored posts from people describing a problem this business can fix |
+| quotes | `references/monitoring.md` | Fresh posts to quote or repost, with the business's angle and quote drafts |
+| comments | `references/monitoring.md` | Comments from likely buyers under scanned posts, with reply drafts |
 
 If a request spans several rows (for example "help me get customers"), start with
 `references/diagnosis.md`, then load at most two more modules.

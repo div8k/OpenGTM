@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-gtm"
-version = "0.2.0"
+version = "0.3.0"
 description = "Optional toolkit for the OpenGTM skill: private business state, creator ranking, authorization with an audit log, and a resumable research pipeline."
 readme = "README.md"
 license = { text = "MIT" }

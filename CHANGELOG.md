@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- **Quote or repost:** the daily scan now finds fresh X and LinkedIn posts the
+  business can add a true, specific angle to, scores them out of 100 (topic,
+  audience, freshness, author, angle, fit), and drafts quote posts in the
+  owner's voice, mentioning the product only where it fits.
+- **Comments to engage with:** likely buyers in the comments of scanned posts,
+  scored like problem signals, each linked to the comment and its post, with a
+  reply draft. Under competitors' posts, complaints are listed as insight only.
+- **Funnel guidance:** suggested daily amount sized to the owner's time; moving
+  people who respond into the sales pipeline; measuring conversations, not likes.
+- Watchlist: "voices to watch", daily amount, topics never to engage with.
+- Toolkit: `quote` and `comment` records, LinkedIn comment links handled
+  separately from their posts, quote scoring, new digest sections; 10 new tests.
+- 5 new evaluation scenarios (47 total).
+
 ## 0.2.0 — 2026-11-30
 
 - **Guided onboarding:** three short rounds (business, voice and proof,

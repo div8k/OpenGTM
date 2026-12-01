@@ -59,7 +59,7 @@ open-gtm prospects move acme --to qualified --evidence "trigger: hiring a bookke
 open-gtm prospects list
 ```
 
-## Monitoring (competitors, trends, problem signals)
+## Monitoring (competitors, trends, quotes, problem signals, comments)
 
 The toolkit never reads X or LinkedIn itself. Claude scans with the session's tools
 (signed-in browser, or web search), then records what it found:
@@ -83,8 +83,10 @@ open-gtm watch trends --days 7
                    "linkedin_url": "https://www.linkedin.com/company/rivalbooks"}],
   "topics": ["reconciliation", "month-end"],
   "problem_phrases": ["bank lines don't match", "month-end takes forever"],
+  "voices": [{"name": "Accounting Weekly", "x_handle": "acctweekly", "why": "newsletter our buyers read"}],
   "regions": ["Canada"],
   "proof_points": [],
+  "daily_amount": {"quotes": 2, "replies": 5},
   "scan_time": "07:00"
 }
 ```
@@ -109,17 +111,42 @@ open-gtm watch trends --days 7
     "topics": ["reconciliation"],
     "score_breakdown": {"problem": 35, "buyer": 15, "intent": 15, "recency": 15, "reach": 10, "location": 5},
     "reply_draft": "Matching by amount first, then date, clears most of these."
+  }, {
+    "permalink": "https://x.com/acctweekly/status/1234567890999",
+    "kind": "quote",
+    "author_description": "accounting newsletter",
+    "summary": "Thread arguing small firms lose a day a month to reconciliation.",
+    "angle": "How suggest-then-confirm matching handles the awkward lines.",
+    "quote_breakdown": {"topic": 30, "audience": 15, "freshness": 15, "author": 10, "angle": 15, "fit": 5},
+    "quote_draft": "The day lost is mostly the 40 lines that almost match. Suggest-then-confirm beats auto-approve there."
+  }, {
+    "permalink": "https://x.com/practiceowner/status/1234567891111",
+    "parent_permalink": "https://x.com/acctweekly/status/1234567890999",
+    "kind": "comment",
+    "author_description": "practice owner, 4 staff",
+    "summary": "Replies that their team spends two days on bank reconciliation.",
+    "problem": "Bank reconciliation takes their team two days a month",
+    "score_breakdown": {"problem": 35, "buyer": 20, "intent": 8, "recency": 15, "reach": 10, "location": 5},
+    "reply_draft": "If the mismatches are part-payments, grouping by customer first cuts that a lot."
   }]
 }
 ```
 
-`kind` is `signal`, `competitor` (with `competitor` naming one from the watchlist),
-or `other`. Records are rejected when a link isn't a single post, a summary is
+`kind` is `quote` (needs `angle` and `quote_breakdown`), `signal`, `comment`
+(needs `parent_permalink`; same score as signals), `competitor` (with
+`competitor` naming one from the watchlist), or `other`. For a LinkedIn comment,
+use the comment's own link ("Copy link to comment"), which contains both the
+post and comment ids. Records are rejected when a link isn't a single post, a summary is
 missing or copied at length, engagement numbers have no `observed_at`, a score is
 out of range, an X reply draft is over 280 characters, two reply drafts are
-identical, a competitor post has a reply draft, or a post comes from a platform
-the scan says wasn't scanned. Scores: problem 35, buyer 20, intent 15, recency 15,
-reach 10, location 5; 70+ "reply to these", 50–69 "worth a look".
+identical, a competitor post has a reply draft, a comment under a competitor's
+post has a reply draft (insight only there), or a post comes from a platform the
+scan says wasn't scanned.
+
+Scores: signals and comments use problem 35, buyer 20, intent 15, recency 15,
+reach 10, location 5 (70+ reply, 50–69 worth a look). Quotes use topic 30,
+audience 20, freshness 15, author 15, angle 15, fit 5 (60+ quote, 40–59 worth a
+look).
 
 ## Campaigns, tasks, experiments
 

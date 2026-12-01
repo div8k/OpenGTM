@@ -39,6 +39,36 @@ def signal(pid, breakdown=GOOD, platform="x", draft="Matching by amount first, t
     return post
 
 
+QUOTE_HI = {"topic": 30, "audience": 15, "freshness": 15, "author": 10, "angle": 15, "fit": 5}   # 90
+QUOTE_MID = {"topic": 15, "audience": 10, "freshness": 10, "author": 5, "angle": 5, "fit": 5}   # 50
+
+
+def quote(pid, breakdown=QUOTE_HI, draft="Agree on the month-end crunch. We built suggest-then-confirm matching for exactly this.", **kw):
+    post = {"permalink": f"https://x.com/industryvoice/status/{pid}", "kind": "quote",
+            "author_description": "accounting newsletter (fictional)",
+            "summary": "Thread arguing small firms lose a day a month to reconciliation.",
+            "angle": "We can add how suggest-then-confirm matching handles the awkward lines.",
+            "quote_breakdown": breakdown}
+    if draft:
+        post["quote_draft"] = draft
+    post.update(kw)
+    return post
+
+
+def comment(cid, parent="https://x.com/industryvoice/status/5000000000001", breakdown=GOOD,
+            draft="If the mismatches are part-payments, grouping by customer first helps a lot.", **kw):
+    url = f"https://x.com/commenter/status/{cid}"
+    post = {"permalink": url, "parent_permalink": parent, "kind": "comment",
+            "author_description": "practice owner, 4 staff (fictional)",
+            "summary": "Replies that their team spends two days on bank reconciliation.",
+            "problem": "Bank reconciliation takes their team two days a month",
+            "score_breakdown": breakdown}
+    if draft:
+        post["reply_draft"] = draft
+    post.update(kw)
+    return post
+
+
 def scan(posts, x=True, linkedin=True, when="2026-11-30T12:00:00+00:00", **kw):
     platforms = {}
     if x is not None:
@@ -74,6 +104,18 @@ class PostKeyTests(unittest.TestCase):
                     "https://example.com/post/1", "not a url"):
             with self.assertRaises(WatchError):
                 post_key(bad)
+
+
+class CommentKeyTests(unittest.TestCase):
+    def test_linkedin_comment_is_not_its_post(self):
+        post = post_key("https://www.linkedin.com/feed/update/urn:li:activity:7341230934437916672/")[0]
+        c1 = post_key("https://www.linkedin.com/feed/update/urn:li:activity:7341230934437916672"
+                      "?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7341230934437916672%2C7341300000000000001%29")[0]
+        c2 = post_key("https://www.linkedin.com/feed/update/urn:li:activity:7341230934437916672"
+                      "?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287341300000000000001%2Curn%3Ali%3Aactivity%3A7341230934437916672%29")[0]
+        self.assertEqual(post, "li:7341230934437916672")
+        self.assertEqual(c1, "li-comment:7341230934437916672:7341300000000000001")
+        self.assertEqual(c1, c2)
 
 
 class ScoreTests(unittest.TestCase):
@@ -198,6 +240,88 @@ class WatchTests(TempHome):
         record_scan("ledgerline", scan([signal("9191919191919")]))
         t = trends("ledgerline", 7, now=datetime(2026, 11, 30, 12, tzinfo=timezone.utc))
         self.assertTrue(any("rough" in c for c in t["caveats"]))
+
+
+class QuoteAndCommentTests(TempHome):
+    def setUp(self):
+        super().setUp()
+        init_business("ledgerline", "Ledgerline (fictional)", timezone_name="America/Toronto", currency="CAD")
+        save_watchlist("ledgerline", WATCHLIST)
+
+    def test_quote_bands_and_layout(self):
+        from open_gtm.watch import score_quote
+        self.assertEqual(score_quote(QUOTE_HI), {"total": 90, "band": "quote"})
+        self.assertEqual(score_quote(QUOTE_MID)["band"], "look")
+        record_scan("ledgerline", scan([quote("5000000000001"),
+                                        quote("5000000000002", QUOTE_MID, draft=None)]))
+        d = build_digest("ledgerline")
+        self.assertEqual((len(d["quote"]), len(d["look"])), (1, 1))
+        text = digest_markdown(d)
+        self.assertLess(text.index("## Quote or repost these"), text.index("## Reply to these"))
+        self.assertLess(text.index("## Reply to these"), text.index("## Comments to engage with"))
+        self.assertIn("Our angle: We can add how", text)
+        self.assertIn("topic 30/30", text)
+
+    def test_quote_needs_angle_and_fits_x(self):
+        for bad in (quote("5100000000001", angle=""), quote("5100000000002", draft="y" * 281),
+                    quote("5100000000003", breakdown={**QUOTE_HI, "topic": 31})):
+            with self.assertRaises(WatchError):
+                record_scan("ledgerline", scan([bad]))
+
+    def test_comments_listed_with_their_post(self):
+        record_scan("ledgerline", scan([quote("5000000000001"), comment("5000000000101")]))
+        d = build_digest("ledgerline")
+        self.assertEqual(len(d["comments"]), 1)
+        text = digest_markdown(d)
+        self.assertIn("On post: https://x.com/industryvoice/status/5000000000001", text)
+
+    def test_comment_rules(self):
+        for bad in (comment("5200000000001", parent=None),                                       # no parent
+                    comment("5200000000002", parent="https://x.com/commenter/status/5200000000002"),  # parent is itself
+                    comment("5200000000003",
+                            parent="https://www.linkedin.com/feed/update/urn:li:activity:7341230934437916672"),  # other platform
+                    comment("5200000000004", problem="")):
+            with self.assertRaises(WatchError):
+                record_scan("ledgerline", scan([bad]))
+
+    def test_no_reply_drafts_in_competitor_threads(self):
+        rival = {"permalink": "https://x.com/rivalbooks/status/5300000000001", "kind": "competitor",
+                 "competitor": "RivalBooks", "summary": "Announced a price rise for small firms."}
+        under_rival = comment("5300000000101", parent=rival["permalink"])
+        with self.assertRaises(WatchError):
+            record_scan("ledgerline", scan([rival, under_rival]))
+        record_scan("ledgerline", scan([rival, comment("5300000000101", parent=rival["permalink"], draft=None)]))
+        d = build_digest("ledgerline")
+        self.assertEqual(d["comments"], [])
+        self.assertEqual(len(d["competitor_thread_insight"]), 1)
+        self.assertIn("insight only, no replies drafted", digest_markdown(d))
+
+    def test_competitor_thread_detected_from_earlier_scan(self):
+        rival = {"permalink": "https://x.com/rivalbooks/status/5400000000001", "kind": "competitor",
+                 "competitor": "RivalBooks", "summary": "Announced a price rise for small firms."}
+        record_scan("ledgerline", scan([rival]))
+        with self.assertRaises(WatchError):
+            record_scan("ledgerline", scan([comment("5400000000101", parent=rival["permalink"])],
+                                           when="2026-12-01T12:00:00+00:00"))
+
+    def test_quote_and_reply_drafts_must_differ(self):
+        same = "Grouping by customer first clears most part-payment mismatches."
+        with self.assertRaises(WatchError):
+            record_scan("ledgerline", scan([quote("5500000000001", draft=same),
+                                            comment("5500000000101", draft=same + "  ")]))
+
+    def test_voices_and_daily_amount(self):
+        save_watchlist("ledgerline", {**WATCHLIST, "voices": [{"name": "Accounting Weekly", "x_handle": "@acctweekly"}],
+                                      "daily_amount": {"quotes": 2, "replies": 5}})
+        self.assertEqual(load_watchlist("ledgerline")["voices"][0]["x_handle"], "acctweekly")
+        with self.assertRaises(WatchError):
+            save_watchlist("ledgerline", {**WATCHLIST, "voices": [{"name": "RivalBooks"}]})
+        record_scan("ledgerline", scan([quote("5700000000001")]))
+        self.assertIn("the top 2 quotes and top 5 replies", digest_markdown(build_digest("ledgerline")))
+
+    def test_quote_fields_only_on_quotes(self):
+        with self.assertRaises(WatchError):
+            record_scan("ledgerline", scan([signal("5600000000001", angle="sneaky")]))
 
 
 class WatchCliTests(TempHome):

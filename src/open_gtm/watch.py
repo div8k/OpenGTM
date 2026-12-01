@@ -25,6 +25,11 @@ PLATFORMS = ("x", "linkedin")
 SIGNAL_MAX = {"problem": 35, "buyer": 20, "intent": 15, "recency": 15, "reach": 10, "location": 5}
 REPLY_BAND = 70
 LOOK_BAND = 50
+QUOTE_MAX = {"topic": 30, "audience": 20, "freshness": 15, "author": 15, "angle": 15, "fit": 5}
+QUOTE_BAND = 60
+QUOTE_LOOK_BAND = 40
+LINKEDIN_COMMENT_LIMIT = 1250
+LINKEDIN_POST_LIMIT = 3000
 X_REPLY_LIMIT = 280
 DIRECTIONAL_BELOW = 20
 
@@ -33,6 +38,10 @@ _X_HOSTS = {"x.com", "twitter.com", "mobile.twitter.com", "mobile.x.com", "fxtwi
 _X_STATUS = re.compile(r"^/(?:i/web/)?(?:(?P<handle>[A-Za-z0-9_]{1,15})/)?status(?:es)?/(?P<id>\d{5,25})")
 _LI_ACTIVITY = re.compile(r"(?:urn:li:activity:|activity[-:])(?P<id>\d{10,25})")
 _LI_SHARE = re.compile(r"urn:li:(?:share|ugcPost):(?P<id>\d{10,25})")
+# A comment link carries both the post id and the comment id; checked before the
+# post patterns so a comment never collides with the post it sits under.
+_LI_COMMENT = re.compile(r"comment:\((?:urn:li:)?(?:activity|ugcPost|share):(?P<post>\d{10,25}),(?P<cid>\d{5,25})\)")
+_LI_FSD_COMMENT = re.compile(r"fsd_comment:\((?P<cid>\d{5,25}),urn:li:(?:activity|ugcPost|share):(?P<post>\d{10,25})\)")
 
 
 class WatchError(ValueError):
@@ -59,6 +68,16 @@ WATCHLIST_SCHEMA = {
                                "properties": {"name": {"type": "string", "minLength": 1},
                                               "role": {"type": ["string", "null"]},
                                               "url": {"type": ["string", "null"]}}}}}}},
+        "voices": {"type": "array", "items": {
+            "type": "object", "required": ["name"], "additionalProperties": False,
+            "properties": {"name": {"type": "string", "minLength": 1},
+                           "x_handle": {"type": ["string", "null"]},
+                           "linkedin_url": {"type": ["string", "null"]},
+                           "why": {"type": ["string", "null"]}}}},
+        "daily_amount": {"type": "object", "additionalProperties": False,
+                         "properties": {"quotes": {"type": "integer", "minimum": 0},
+                                        "replies": {"type": "integer", "minimum": 0}}},
+        "never_engage_topics": {"type": "array", "items": {"type": "string"}},
         "topics": {"type": "array", "items": {"type": "string", "minLength": 1}},
         "problem_phrases": {"type": "array", "items": {"type": "string", "minLength": 1}},
         "buyer_types": {"type": "array", "items": {"type": "string"}},
@@ -89,9 +108,13 @@ def save_watchlist(business_id: str, watchlist: dict, root: Optional[Path] = Non
     names = [c["name"].strip().casefold() for c in data["competitors"]]
     if len(names) != len(set(names)):
         raise WatchError("each competitor may appear only once")
-    for comp in data["competitors"]:
+    for comp in data["competitors"] + data.get("voices", []):
         if comp.get("x_handle"):
             comp["x_handle"] = comp["x_handle"].lstrip("@")
+    rival_names = {c["name"].strip().casefold() for c in data["competitors"]}
+    clash = [v["name"] for v in data.get("voices", []) if v["name"].strip().casefold() in rival_names]
+    if clash:
+        raise WatchError(f"listed as both a competitor and a voice to quote: {clash}")
     stored = {"schema_version": SCHEMA_VERSION, "private_state": True,
               "business_id": business_id, "updated_at": now_iso(), **data}
     write_json_atomic(_watchlist_path(business_id, root), stored)
@@ -128,6 +151,9 @@ def post_key(url: str) -> Tuple[str, str]:
         return f"x:{m.group('id')}", f"https://x.com/{handle}/status/{m.group('id')}"
     if host.endswith("linkedin.com"):
         text = unquote(parts.path + "?" + parts.query)
+        m = _LI_COMMENT.search(text) or _LI_FSD_COMMENT.search(text)
+        if m:
+            return f"li-comment:{m.group('post')}:{m.group('cid')}", canon
         m = _LI_ACTIVITY.search(text)
         if m:
             return f"li:{m.group('id')}", canon
@@ -144,23 +170,34 @@ def platform_of(key: str) -> str:
 
 # --------------------------------------------------------------------- signals
 
-def score_signal(breakdown: Optional[dict]) -> dict:
-    """Validate a problem-signal score breakdown and return total and band."""
+def _score(breakdown: Optional[dict], maxima: dict, what: str) -> int:
     if not breakdown:
-        raise WatchError("a signal needs a score breakdown: " + ", ".join(
-            f"{k} (0-{v})" for k, v in SIGNAL_MAX.items()))
+        raise WatchError(f"{what} needs a score breakdown: " + ", ".join(
+            f"{k} (0-{v})" for k, v in maxima.items()))
     errors = []
-    for key, maximum in SIGNAL_MAX.items():
+    for key, maximum in maxima.items():
         value = breakdown.get(key)
         if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= maximum:
             errors.append(f"{key} must be a number from 0 to {maximum}")
-    extra = set(breakdown) - set(SIGNAL_MAX)
+    extra = set(breakdown) - set(maxima)
     if extra:
         errors.append(f"unknown score factors: {sorted(extra)}")
     if errors:
         raise WatchError("invalid score breakdown: " + "; ".join(errors))
-    total = int(round(sum(breakdown[k] for k in SIGNAL_MAX)))
+    return int(round(sum(breakdown[k] for k in maxima)))
+
+
+def score_signal(breakdown: Optional[dict]) -> dict:
+    """Score a problem signal or a comment: 70+ reply, 50-69 worth a look."""
+    total = _score(breakdown, SIGNAL_MAX, "a signal or comment")
     band = "reply" if total >= REPLY_BAND else "look" if total >= LOOK_BAND else "below"
+    return {"total": total, "band": band}
+
+
+def score_quote(breakdown: Optional[dict]) -> dict:
+    """Score a quote or repost opportunity: 60+ quote, 40-59 worth a look."""
+    total = _score(breakdown, QUOTE_MAX, "a quote opportunity")
+    band = "quote" if total >= QUOTE_BAND else "look" if total >= QUOTE_LOOK_BAND else "below"
     return {"total": total, "band": band}
 
 
@@ -168,10 +205,18 @@ def score_signal(breakdown: Optional[dict]) -> dict:
 
 POST_FIELDS = ("permalink", "kind", "author", "author_description", "posted_at", "summary",
                "topics", "competitor", "post_type", "claims", "so_what", "likes", "replies",
-               "shares", "views", "observed_at", "score_breakdown", "reply_draft", "problem")
-POST_KINDS = ("competitor", "signal", "other")
+               "shares", "views", "observed_at", "score_breakdown", "reply_draft", "problem",
+               "quote_breakdown", "quote_draft", "angle", "parent_permalink", "on_competitor_post")
+POST_KINDS = ("competitor", "signal", "quote", "comment", "other")
 POST_TYPES = ("launch", "feature", "pricing_or_offer", "hiring", "customer_story", "event",
               "opinion", "partnership", "other")
+
+
+def _check_len(where: str, label: str, text: str, platform: str, linkedin_limit: int) -> None:
+    limit = X_REPLY_LIMIT if platform == "x" else linkedin_limit
+    if len(text) > limit:
+        name = "X" if platform == "x" else "LinkedIn"
+        raise WatchError(f"{where}: {name} {label} is {len(text)} characters; the limit is {limit}")
 
 
 def _check_post(raw: dict, i: int, watchlist: dict) -> dict:
@@ -216,17 +261,39 @@ def _check_post(raw: dict, i: int, watchlist: dict) -> dict:
         post["competitor"] = names[raw["competitor"].casefold()]
         if raw.get("post_type") and raw["post_type"] not in POST_TYPES:
             raise WatchError(f"{where}: post_type must be one of {POST_TYPES}")
-    if kind == "signal":
+    if kind in ("signal", "comment"):
         post["score"] = score_signal(raw.get("score_breakdown"))
         if not (raw.get("problem") or "").strip():
-            raise WatchError(f"{where}: a signal must state the problem the person described")
+            raise WatchError(f"{where}: a {kind} must state the problem the person described")
+    if kind == "comment":
+        if not raw.get("parent_permalink"):
+            raise WatchError(f"{where}: a comment needs parent_permalink (the post it was left on)")
+        parent_key, parent_display = post_key(raw["parent_permalink"])
+        if parent_key == key or parent_key.startswith("li-comment:"):
+            raise WatchError(f"{where}: permalink must link to the comment itself and parent_permalink "
+                             "to the post it was left on")
+        if platform_of(parent_key) != platform:
+            raise WatchError(f"{where}: the comment and its post must be on the same platform")
+        post.update(parent_key=parent_key, parent_permalink=parent_display,
+                    on_competitor_post=bool(raw.get("on_competitor_post")))
+    elif raw.get("parent_permalink") or raw.get("on_competitor_post"):
+        raise WatchError(f"{where}: parent_permalink and on_competitor_post are only for comments")
+    if kind == "quote":
+        post["score"] = score_quote(raw.get("quote_breakdown"))
+        if not (raw.get("angle") or "").strip():
+            raise WatchError(f"{where}: a quote opportunity must say what the business adds (angle)")
+        quote = (raw.get("quote_draft") or "").strip()
+        if quote:
+            _check_len(where, "quote draft", quote, platform, LINKEDIN_POST_LIMIT)
+            post["quote_draft"] = quote
+    elif raw.get("quote_draft") or raw.get("quote_breakdown") or raw.get("angle"):
+        raise WatchError(f"{where}: quote fields are only for kind 'quote'")
     draft = (raw.get("reply_draft") or "").strip()
     if draft:
-        if kind != "signal":
-            raise WatchError(f"{where}: reply drafts are only for problem signals; "
+        if kind not in ("signal", "comment"):
+            raise WatchError(f"{where}: reply drafts are only for problem signals and comments; "
                              "competitor responses belong on the business's own feed")
-        if platform == "x" and len(draft) > X_REPLY_LIMIT:
-            raise WatchError(f"{where}: X reply draft is {len(draft)} characters; the limit is {X_REPLY_LIMIT}")
+        _check_len(where, "reply draft", draft, platform, LINKEDIN_COMMENT_LIMIT)
         post["reply_draft"] = draft
     return post
 
@@ -262,9 +329,9 @@ def record_scan(business_id: str, scan: dict, root: Optional[Path] = None,
         if not status[post["platform"]]["scanned"]:
             raise WatchError(f"{post['permalink']} is a {post['platform']} post, but this scan says "
                              f"{post['platform']} was not scanned")
-    drafts = [p["reply_draft"] for p in posts if p.get("reply_draft")]
-    if len(drafts) != len(set(d.casefold() for d in drafts)):
-        raise WatchError("two reply drafts are identical; vary the help, not just the wording")
+    drafts = [p[f] for p in posts for f in ("reply_draft", "quote_draft") if p.get(f)]
+    if len(drafts) != len(set(" ".join(d.casefold().split()) for d in drafts)):
+        raise WatchError("two drafts are identical; vary the help, not just the wording")
     seen_keys = set()
     for post in posts:
         if post["key"] in seen_keys:
@@ -272,6 +339,16 @@ def record_scan(business_id: str, scan: dict, root: Optional[Path] = None,
         seen_keys.add(post["key"])
 
     store = load_collection(business_id, "watch_posts", root)
+    competitor_keys = {p["key"] for p in posts if p["kind"] == "competitor"} | {
+        k for k, p in store["items"].items() if p.get("kind") == "competitor"}
+    for post in posts:
+        if post["kind"] != "comment":
+            continue
+        if post["parent_key"] in competitor_keys:
+            post["on_competitor_post"] = True
+        if post["on_competitor_post"] and post.get("reply_draft"):
+            raise WatchError(f"{post['permalink']}: no reply drafts inside a competitor's thread; "
+                             "note the complaint as insight instead")
     scans = load_collection(business_id, "watch_scans", root)
     scan_id = f"scan-{len(scans['items']) + 1:04d}"
     new, already = [], []
@@ -395,18 +472,32 @@ def build_digest(business_id: str, scan_id: Optional[str] = None, root: Optional
     scan = _latest_scan(scans, scan_id)
     posts = load_collection(business_id, "watch_posts", root)["items"]
     new = [posts[k] for k in scan["new_posts"] if k in posts]
-    signals = sorted((p for p in new if p["kind"] == "signal"), key=lambda p: -p["score"]["total"])
+
+    def ranked(kind: str, competitor_thread: Optional[bool] = None) -> List[dict]:
+        items = [p for p in new if p["kind"] == kind
+                 and (competitor_thread is None or bool(p.get("on_competitor_post")) == competitor_thread)]
+        return sorted(items, key=lambda p: (-p["score"]["total"], p["key"]))
+
+    signals = ranked("signal")
+    quotes = ranked("quote")
+    comments = ranked("comment", competitor_thread=False)
+    rival_comments = ranked("comment", competitor_thread=True)
     trend = trends(business_id, 7, root, now or parse_iso(scan["scanned_at"]))
+    scored = signals + quotes + comments + rival_comments
     return {"schema_version": SCHEMA_VERSION, "business_id": business_id,
             "business_name": business.get("name"), "scan": scan,
             "warnings": [{"platform": p, "reason": s.get("reason"), "fix": s.get("fix")}
                          for p, s in scan["platforms"].items() if s["enabled"] and not s["scanned"]],
+            "quote": [p for p in quotes if p["score"]["band"] == "quote"],
             "reply": [p for p in signals if p["score"]["band"] == "reply"],
-            "look": [p for p in signals if p["score"]["band"] == "look"],
-            "below_count": sum(1 for p in signals if p["score"]["band"] == "below")
+            "comments": [p for p in comments if p["score"]["band"] == "reply"],
+            "look": [p for p in quotes + signals + comments if p["score"]["band"] == "look"],
+            "competitor_thread_insight": [p for p in rival_comments if p["score"]["band"] != "below"],
+            "below_count": sum(1 for p in scored if p["score"]["band"] == "below")
             + int(scan.get("below_threshold") or 0),
             "competitors": [p for p in new if p["kind"] == "competitor"],
             "trends": trend, "already_seen": len(scan["already_seen"]),
+            "daily_amount": load_watchlist(business_id, root).get("daily_amount"),
             "draft_only": True}
 
 
@@ -416,6 +507,19 @@ _PLATFORM_NAMES = {"x": "X", "linkedin": "LinkedIn"}
 def _engagement(post: dict) -> str:
     parts = [f"{post[m]} {m}" for m in ("views", "likes", "replies", "shares") if post.get(m) is not None]
     return (", ".join(parts) + f" (seen {post['observed_at']})") if parts else "engagement not visible"
+
+
+def _scored_lines(i: int, p: dict, parent: bool = False) -> List[str]:
+    b = p["score_breakdown"]
+    lines = [f"{i}. {p['score']['total']}/100 — {_PLATFORM_NAMES[p['platform']]} — "
+             f"{p.get('author_description') or p.get('author') or 'author not recorded'}",
+             f"   {p['problem']}",
+             f"   Link: {p['permalink']}"]
+    if parent:
+        lines.append(f"   On post: {p['parent_permalink']}")
+    lines += ["   Breakdown: " + " · ".join(f"{k} {b[k]}/{m}" for k, m in SIGNAL_MAX.items()),
+              f"   Reply draft: \"{p['reply_draft']}\"" if p.get("reply_draft") else "   Reply draft: (none)"]
+    return lines
 
 
 def digest_markdown(d: dict) -> str:
@@ -429,17 +533,28 @@ def digest_markdown(d: dict) -> str:
     out.append(f"OpenGTM scan — {d['business_name']} — {scan['local_date']} ({scan['timezone']})")
     if scan.get("window_start") or scan.get("window_end"):
         out.append(f"Covered: {scan.get('window_start') or '?'} to {scan.get('window_end') or '?'}")
+    out += ["", f"## Quote or repost these ({len(d['quote'])})"]
+    if not d["quote"]:
+        out.append("None today.")
+    for i, p in enumerate(d["quote"], 1):
+        b = p["quote_breakdown"]
+        out += [f"{i}. {p['score']['total']}/100 — {_PLATFORM_NAMES[p['platform']]} — "
+                f"{p.get('author_description') or p.get('author') or 'author not recorded'}",
+                f"   {p['summary']}",
+                f"   Our angle: {p['angle']}",
+                f"   Link: {p['permalink']}   {_engagement(p)}",
+                "   Breakdown: " + " · ".join(f"{k} {b[k]}/{m}" for k, m in QUOTE_MAX.items()),
+                f"   Quote draft: \"{p['quote_draft']}\"" if p.get("quote_draft") else "   Quote draft: (none)"]
     out += ["", f"## Reply to these ({len(d['reply'])})"]
     if not d["reply"]:
         out.append("None today.")
     for i, p in enumerate(d["reply"], 1):
-        b = p["score_breakdown"]
-        out += [f"{i}. {p['score']['total']}/100 — {_PLATFORM_NAMES[p['platform']]} — "
-                f"{p.get('author_description') or p.get('author') or 'author not recorded'}",
-                f"   {p['problem']}",
-                f"   Link: {p['permalink']}",
-                "   Breakdown: " + " · ".join(f"{k} {b[k]}/{m}" for k, m in SIGNAL_MAX.items()),
-                f"   Reply draft: \"{p['reply_draft']}\"" if p.get("reply_draft") else "   Reply draft: (none)"]
+        out += _scored_lines(i, p)
+    out += ["", f"## Comments to engage with ({len(d['comments'])})"]
+    if not d["comments"]:
+        out.append("None today.")
+    for i, p in enumerate(d["comments"], 1):
+        out += _scored_lines(i, p, parent=True)
     out += ["", f"## Competitor activity ({len(d['competitors'])})"]
     if not d["competitors"]:
         out.append("None today.")
@@ -447,6 +562,10 @@ def digest_markdown(d: dict) -> str:
         out += [f"- {p['competitor']} — {p.get('post_type') or 'other'} — {p['summary']} — {_engagement(p)}",
                 f"  So what: {p.get('so_what') or 'nothing to act on'}",
                 f"  Link: {p['permalink']}"]
+    if d["competitor_thread_insight"]:
+        out += ["", "What people say under competitors' posts (insight only, no replies drafted):"]
+        for p in d["competitor_thread_insight"]:
+            out.append(f"- {p['problem']} — {p['permalink']}")
     t = d["trends"]
     out += ["", f"## Trends (last {t['period_days']} days vs the {t['period_days']} before)"]
     if not t["topics"]:
@@ -460,8 +579,10 @@ def digest_markdown(d: dict) -> str:
     out += ["", f"## Worth a look ({len(d['look'])})"]
     if not d["look"]:
         out.append("None today.")
+    labels = {"quote": "quote", "signal": "post", "comment": "comment"}
     for p in d["look"]:
-        out.append(f"- {p['score']['total']}/100 — {p['problem']} — {p['permalink']}")
+        what = p.get("problem") or p["summary"]
+        out.append(f"- {p['score']['total']}/100 — {labels[p['kind']]} — {what} — {p['permalink']}")
     out += ["", "## Scan notes"]
     for key, s in scan["platforms"].items():
         name = _PLATFORM_NAMES[key]
@@ -470,11 +591,16 @@ def digest_markdown(d: dict) -> str:
         elif not s["scanned"]:
             out.append(f"- {name}: not scanned ({s.get('reason')})")
         else:
-            kept = sum(1 for p in d["reply"] + d["look"] + d["competitors"] if p["platform"] == key)
+            kept = sum(1 for p in d["quote"] + d["reply"] + d["comments"] + d["look"] + d["competitors"]
+                       if p["platform"] == key)
             out.append(f"- {name}: {s.get('searches') if s.get('searches') is not None else '?'} searches, "
                        f"{s.get('posts_opened') if s.get('posts_opened') is not None else '?'} posts opened, "
                        f"{kept} listed")
-    out.append(f"- Under 50 and not listed: {d['below_count']}")
+    out.append(f"- Below the bar and not listed: {d['below_count']}")
+    amount = d.get("daily_amount") or {}
+    if amount:
+        out.append(f"- Suggested for today, given your time: the top {amount.get('quotes', 0)} "
+                   f"quotes and top {amount.get('replies', 0)} replies")
     out.append(f"- Already surfaced before and skipped: {d['already_seen']}")
     for note in scan.get("notes") or []:
         out.append(f"- {note}")

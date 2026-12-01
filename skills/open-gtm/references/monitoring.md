@@ -1,4 +1,4 @@
-# Monitoring: competitors, trends, and people with a problem you solve
+# Monitoring: competitors, trends, quote opportunities, and people with a problem you solve
 
 ## Contract
 
@@ -6,8 +6,8 @@
   phrases, exclusions, regions, platforms), the date of the last scan, and the
   tools available in this session.
 - **Output:** a daily digest in the format of `assets/daily-digest.md`: platform
-  warnings first, then people to reply to, competitor activity, trends, and scan
-  notes, plus reply drafts. The scan is also recorded so the next run skips
+  warnings first, then posts to quote or repost (with quote drafts), people to
+  reply to, comments to engage with, competitor activity, trends, and scan notes. The scan is also recorded so the next run skips
   anything already surfaced.
 - **Missing-information fallback:** no watchlist → run the monitoring part of
   `onboarding.md` first (three questions at most). No browser and no web search →
@@ -22,15 +22,19 @@
   connect, or message anyone, even if asked to "just post it". The user posts
   every draft themselves.
 
-## Three jobs in one scan
+## Five jobs in one scan
 
 | Job | Question it answers | What counts |
 | --- | --- | --- |
+| **Quote or repost** | Which fresh posts can this business add something true and useful to, in a way that shows what it does? | Posts by industry voices, customers, partners, media, or anyone the audience follows, on a topic the business knows |
 | **Competitors** | What did the named competitors post, launch, offer, or claim? | Posts from the competitors' own accounts and their founders or staff named in the watchlist |
 | **Problem signals** | Who is publicly describing a problem this business can actually fix? | A real person or business describing the problem in their own words, recently |
+| **Comments** | Who, in the comments of the posts scanned, is describing a problem this business fixes? | Replies and comments under kept posts, judged like problem signals |
 | **Trends** | Which topics, complaints, or formats are coming up more or less often in this niche? | Counts across what was scanned, compared with earlier scans |
 
-Run all three on a full or daily scan. A request for only one ("what are my
+The point of all five is the top of the sales funnel: being useful and visible in
+the conversations where future customers already are, then moving the people who
+respond into real conversations. Run all five on a full or daily scan. A request for only one ("what are my
 competitors posting?") runs only that one.
 
 ## Step 1 — Pick your tools
@@ -128,6 +132,68 @@ Sorting: **70–100 → "Reply to these"** (highest first, no cap). **50–69 �
 "Worth a look"**, one line each. **Under 50 → count only.** These are editorial
 judgments for ordering the list, not predictions of conversion.
 
+### Quote or repost
+
+Look for fresh posts (usually the last 24 hours) where this business can add
+something its audience would value. Good sources: the watchlist's "voices to
+watch", posts that rank for its topics and problem phrases, customers' and
+partners' posts, and news about the problem it solves.
+
+Keep a post only if the business has a **true, specific angle**: a number it can
+substantiate, a how-to step, a lesson from its own work, a disagreement it can
+support, or a direct "this is the problem we solve, here's how". If the only
+thing to add is "great post!" or a sales line, skip it.
+
+Never quote: competitors (respond on the business's own feed instead),
+tragedies, politics, personal hardship, or posts whose claim you couldn't check.
+
+Score each kept post out of 100 and show the breakdown:
+
+| Factor | Points | How to score |
+| --- | --- | --- |
+| Topic fit | 30 | 30 = squarely the problem or job the product handles. 15 = the wider space. 5 = loosely related. |
+| Audience | 20 | 20 = the post's readers are the ICP. 10 = mixed. 0 = wrong crowd. |
+| Freshness | 15 | 15 = under 24 hours. 10 = 1–3 days. 3 = older. |
+| Author | 15 | 15 = respected voice the ICP follows, or a customer or partner. 8 = relevant account. 3 = unknown. |
+| Angle strength | 15 | 15 = a specific, true addition that shows what the business does. 8 = useful but generic. 0 = nothing real to add. |
+| Fit and safety | 5 | 5 = on-brand, nothing sensitive. 0 = risky or off-brand. |
+
+**60–100 → "Quote or repost these"** (highest first, no cap). **40–59 → "Worth a
+look"**. **Under 40 → count only.** Record the angle in one line for every kept
+post.
+
+Quote drafts, in the owner's voice:
+
+- Lead with the added value (the insight, number, or step), not with the product.
+- Then, only where it fits naturally, one line connecting it to what the
+  business does ("This is the exact problem we built X for: …"). Aim for roughly
+  one quote in three to mention the product; the rest just add value.
+- Represent the original post fairly and credit the author. Don't put words in
+  their mouth, and don't imply they endorse the business.
+- Proof points only from the watchlist or brief. No invented results.
+- On X, a quote post of at most 280 characters. On LinkedIn, a repost with your
+  thoughts: two to five short sentences. Say which to use; a plain repost with no
+  comment is fine for a customer's or partner's good news.
+
+### Comments
+
+Open the comments and replies under every kept post (quote opportunities, problem
+signals, and competitor posts) and under the watchlist's voices' busiest recent
+posts. Treat each comment like a problem signal: keep it only if a real person
+describes the problem in their own words and is a plausible buyer, and score it
+with the same 100-point rubric (70+ engage, 50–69 worth a look).
+
+Record the link to the comment itself and to the post it is on. On LinkedIn, copy
+the comment's own link (from its "…" menu, "Copy link to comment"); on X, a reply
+has its own status link.
+
+- **Under a competitor's post:** do not draft a reply. List the complaint as
+  insight ("people under RivalBooks' launch ask about bank feeds") and answer it on
+  the business's own feed if useful.
+- **Everywhere else:** draft one reply that helps the commenter with their actual
+  problem first, then mentions the business only if it fits, with the
+  affiliation clear.
+
 ### Trends
 
 Tag each scanned post with the watchlist topics it touches and the problem it
@@ -163,6 +229,9 @@ Do not draft direct messages to people who have not engaged with the business,
 and never draft anything for a minor, a person in distress, or a sensitive
 situation (health, money trouble, grief); skip those posts.
 
+Comments get the same treatment as problem signals, except that nothing is
+drafted inside a competitor's thread.
+
 For competitor posts, draft a response **angle** for the business's own feed only
 when it is genuinely useful ("they launched X; our customers ask about Y, which
 we handle like this"). Never reply on a competitor's post to poach their users.
@@ -177,6 +246,20 @@ Follow `assets/daily-digest.md` exactly. Then record the scan:
   surfaced link to the scan log in the business memory folder.
 
 If nothing cleared the bar, say so plainly. A quiet day is a valid result.
+
+## From engagement to sales conversations
+
+The digest is the start of the funnel, not the end. Keep it honest and useful:
+
+- Suggest a realistic daily amount for the owner's time (for example two quotes
+  and five replies) rather than everything at once; bursts of replies look like
+  spam and can trip platform limits.
+- When someone responds with interest (asks a question, follows up, visits the
+  site), suggest moving them into the sales pipeline (`sales-prospecting.md`;
+  `open-gtm prospects add` with the CLI). Never message people who haven't engaged.
+- Measure what matters: replies received, conversations started, profile or site
+  visits from these posts, and meetings or sales that came from them. Likes alone
+  are not progress (`measurement.md`).
 
 ## Running it every day
 

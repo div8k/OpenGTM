@@ -52,9 +52,11 @@ Ask in one or two grouped questions:
 1. **Competitors:** "Which companies do your customers compare you with? Share
    their names and, if you know them, their X and LinkedIn pages, plus any founders
    or staff who post a lot."
-2. **Problem phrases and topics:** "How do customers describe the problem before
-   they find you? Paste a few real lines from emails, reviews, or calls if you
+2. **Voices, problem phrases, and topics:** "Whose posts do your customers
+   read (industry voices, newsletters, communities, partners)?" and "How do
+   customers describe the problem before they find you? Paste a few real lines from emails, reviews, or calls if you
    have them. And which topics in your space do you want to keep an eye on?"
+   Also ask how much time a day they can give to quoting and replying.
 3. **Boundaries:** "Which regions matter, who should we ignore (vendors,
    recruiters, students…), which proof points may replies use, and what time
    should the daily scan run?"
