@@ -3,7 +3,7 @@ name: open-gtm
 description: GTM assistant for founders and local businesses. Plans go-to-market, writes truthful hooks and LinkedIn or X posts, UGC briefs, creator shortlists, sales outreach, and experiment reviews.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # OpenGTM
@@ -98,11 +98,16 @@ never required. Offer a quick-start path (one deliverable now) and a deeper audi
 
 One brief per business, kept private, keyed by a business ID (a short slug).
 
-- **Claude Code or any environment with a writable folder:** store under
-  `.open-gtm/businesses/<business-id>/` in the user's project (or the folder the
-  user names). Use `assets/business-brief.md` as the format. Keep this folder out
-  of version control. If the optional `open-gtm` CLI is installed, it manages the
-  same data under `OPEN_GTM_HOME`; prefer it when present.
+- **Claude Code or any environment with a writable folder:** keep exactly one
+  copy, outside any Git repository, in `$OPEN_GTM_HOME/businesses/<business-id>/`
+  (default `~/.open-gtm/businesses/<business-id>/`), or in a folder the user
+  names.
+  - If the `open-gtm` command is installed, use it to read and write the brief
+    (`open-gtm business show`, `open-gtm business set`). It stores
+    `business.json` there; do not also write a Markdown copy.
+  - Otherwise save the brief there as a file named brief.md, in the format of
+    `assets/business-brief.md`.
+  - Never put business data inside the user's project or another repository.
 - **Chat surfaces without persistent files:** show the compact brief and ask the
   user to keep it (for example in a Project) and share it next time. Say plainly
   that you will not remember it otherwise.

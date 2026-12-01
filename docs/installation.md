@@ -51,8 +51,9 @@ everyone working on the project gets it.
 scripts/install-claude-code.sh --project /path/to/your/project
 ```
 
-Do not commit your business data: the skill stores it under `.open-gtm/`, which
-you should add to that project's `.gitignore`.
+Business data is never stored inside the project: the skill keeps it in
+`~/.open-gtm/businesses/` (or `OPEN_GTM_HOME`), so committing the skill folder
+cannot leak it.
 
 ### Using it in Claude Code
 
