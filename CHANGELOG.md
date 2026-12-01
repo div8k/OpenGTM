@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- **Guided onboarding:** three short rounds (business, voice and proof,
+  monitoring), each with at most three grouped questions, ending with a first
+  deliverable and an offer to schedule the daily scan.
+- **Monitoring** (`references/monitoring.md`): competitor posts, problem signals
+  (people describing a problem the business fixes, scored 0–100 with a
+  breakdown), and trends with counts and denominators, on X and LinkedIn. Both
+  platforms every run, with a warning at the top when one can't be read. Draft-only
+  replies; never posts or messages.
+- **Daily scans:** scheduled-task prompt (`assets/scheduled-scan.md`) for the
+  Claude desktop app; documented terminal and cloud options and their limits.
+- New templates: `watchlist.md`, `daily-digest.md`, `scheduled-scan.md`.
+- **Toolkit:** `open-gtm watch` (setup, show, record-scan, digest, trends, seen)
+  with validation, cross-day deduplication of X and LinkedIn links, and 18 tests.
+- 8 new evaluation scenarios (42 total).
+
 ## 0.1.1 — 2026-11-30
 
 - Skill: business memory now has one location, outside any repository

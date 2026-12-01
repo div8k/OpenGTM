@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 from typing import List, Optional
 
-from . import SCHEMA_VERSION, __version__
+from . import SCHEMA_VERSION, __version__, watch
 from .adapters import NotConfigured, UnsupportedOperation, integration_status
 from .auth import CAPABILITIES, execute_action, grant, load_authorization, read_audit, revoke
 from .creators import CreatorImportError, import_csv, rank, results_to_csv
@@ -251,6 +251,42 @@ def cmd_action(args) -> int:
     return 0 if result["status"] in ("drafted", "executed", "dry_run", "duplicate_skipped") else 2
 
 
+def cmd_watch(args) -> int:
+    bid = _business(args)
+    if args.action == "setup":
+        if not args.file:
+            raise SystemExit("error: watch setup needs a watchlist JSON file")
+        data = read_json(Path(args.file))
+        if data is None:
+            raise SystemExit(f"error: {args.file} not found")
+        _out(watch.save_watchlist(bid, data))
+    elif args.action == "show":
+        _out(watch.load_watchlist(bid))
+    elif args.action == "record-scan":
+        if not args.file:
+            raise SystemExit("error: watch record-scan needs a scan JSON file")
+        data = read_json(Path(args.file))
+        if data is None:
+            raise SystemExit(f"error: {args.file} not found")
+        _out(watch.record_scan(bid, data))
+    elif args.action == "digest":
+        d = watch.build_digest(bid, args.scan)
+        if args.json:
+            _out(d)
+        else:
+            text = watch.digest_markdown(d)
+            if args.out:
+                Path(args.out).write_text(text, encoding="utf-8")
+            sys.stdout.write(text)
+    elif args.action == "trends":
+        _out(watch.trends(bid, args.days))
+    elif args.action == "seen":
+        if not args.file:
+            raise SystemExit("error: watch seen needs a post URL")
+        _out(watch.seen(bid, args.file))
+    return 0
+
+
 def cmd_status(args) -> int:
     _out({"version": __version__, "schema_version": SCHEMA_VERSION, "integrations": integration_status()})
     return 0
@@ -388,6 +424,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("spec"); sp.add_argument("--dry-run", action="store_true")
     sp.set_defaults(func=cmd_action)
 
+    sp = with_business(sub.add_parser("watch", help="competitor, trend, and problem-signal scans"))
+    sp.add_argument("action", choices=["setup", "show", "record-scan", "digest", "trends", "seen"])
+    sp.add_argument("file", nargs="?", help="watchlist.json, scan.json, or a post URL (for seen)")
+    sp.add_argument("--scan", help="scan id for digest (default: latest)")
+    sp.add_argument("--days", type=int, default=7, help="trend period in days")
+    sp.add_argument("--json", action="store_true", help="digest as JSON instead of Markdown")
+    sp.add_argument("--out", help="also write the Markdown digest to this file")
+    sp.set_defaults(func=cmd_watch)
+
     sp = sub.add_parser("status", help="version and which integrations are live")
     sp.set_defaults(func=cmd_status)
 
@@ -430,6 +475,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         _out({"status": "not_configured", "capability": exc.capability, "message": str(exc)})
         return 3
     except (StoreError, CreatorImportError, TransitionError, UnsupportedOperation, ValueError,
+            watch.WatchError,
             FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

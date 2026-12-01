@@ -24,7 +24,8 @@ from . import SCHEMA_VERSION
 from .money import normalize_currency, tz
 from .util import home, now_iso, read_json, valid_id, write_json_atomic
 
-COLLECTIONS = ("creators", "prospects", "campaigns", "experiments", "tasks")
+COLLECTIONS = ("creators", "prospects", "campaigns", "experiments", "tasks",
+               "watch_posts", "watch_scans")
 PROVENANCE_KINDS = ("user", "url", "file", "inference")
 
 

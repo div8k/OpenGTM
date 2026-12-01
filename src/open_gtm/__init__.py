@@ -4,5 +4,5 @@ authorization with an audit log, and a resumable research pipeline.
 The portable skill in ``skills/open-gtm`` does not depend on this package.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 SCHEMA_VERSION = "1"

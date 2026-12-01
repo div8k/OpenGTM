@@ -3,15 +3,15 @@
 [![ci](https://github.com/div8k/OpenGTM/actions/workflows/ci.yml/badge.svg)](https://github.com/div8k/OpenGTM/actions/workflows/ci.yml)
 
 **An open-source GTM assistant for founders and local businesses: plan campaigns,
-write in your voice, find relevant creators, prepare sales work, and learn from
-results.**
+write in your voice, find relevant creators, prepare sales work, watch competitors
+and demand on X and LinkedIn, and learn from results.**
 
 OpenGTM is a [Claude skill](https://agentskills.io/specification) plus an optional
 command-line toolkit. It keeps one picture of your business — what you sell, who
 buys, how you sound, where you operate, what time and money you have — and uses it
 to help with strategy, LinkedIn and X posts, short-form video and UGC briefs,
 creator shortlists and outreach, sales prospecting and calls, local customer
-acquisition, and reviewing what worked.
+acquisition, daily X and LinkedIn monitoring, and reviewing what worked.
 
 It is built to be **truthful by default**: it does not invent customers, quotes,
 results, creators, or contacts; it says what it doesn't know; and it never sends,
@@ -52,6 +52,8 @@ turned on. Full instructions for every surface, Windows, and per-project install
 - "Here is my website. Help me find the best first customer segment and draft three founder posts."
 - "I run a bakery in Brampton. Find relevant local creators within my budget and prepare outreach drafts."
 - "Here are last month's posts and sales results. What should we repeat, change, or stop?"
+- "Onboard me." — a guided setup in three short rounds: your business, your voice, and (optionally) what to monitor.
+- "Run my scan." — competitor posts, trends, and people on X and LinkedIn describing a problem you fix, with reply drafts.
 
 A single request ("write one X post about our CSV import") gets that post — no
 onboarding interview required.
@@ -62,7 +64,7 @@ onboarding interview required.
 
 | Ask for | You get |
 | --- | --- |
-| Onboarding | A short business brief with sources for each fact, the key unknowns, and a first useful deliverable |
+| Onboarding | A guided three-round setup: business brief (with a source for each fact), voice profile, optional monitoring watchlist, then a first useful deliverable |
 | Audit / diagnosis | The most likely bottleneck, one primary motion (at most two supporting channels), a first experiment sized to your time and budget |
 | Positioning | Alternatives, real differentiators, value, best-fit segment, 2–3 candidates to test |
 | Hooks | 12 distinct, truthful options scored and explained (scores are editorial, not virality predictions) |
@@ -77,12 +79,36 @@ onboarding interview required.
 | Tools | The capability you need, up to three options plus a no-new-tool option; prices only if checked today |
 | Review | What happened, what we can infer, what's unknown, what to change |
 | Today | A prioritized queue from recorded state |
+| Competitor monitoring | What named competitors posted on X and LinkedIn (launches, offers, claims, hiring), each linked, with a "so what" |
+| Problem signals | People publicly describing a problem you fix, scored 0–100 with the breakdown, plus helpful-first reply drafts |
+| Trends | Topics and complaints rising or falling, with counts, denominators, and a "directional only" flag when numbers are small |
+| Daily scan | All three in one morning digest, both platforms every run, a warning at the top if one couldn't be read, nothing surfaced twice |
 
 Four fictional worked examples show the output style:
 [local bakery](skills/open-gtm/examples/local-bakery.md),
 [B2B founder with no case studies](skills/open-gtm/examples/b2b-saas.md),
 [consumer app that wants to "go viral"](skills/open-gtm/examples/consumer-app.md),
 [ecommerce monthly review](skills/open-gtm/examples/ecommerce.md).
+
+## Daily monitoring on X and LinkedIn
+
+Set up once during onboarding (competitors, topics, and the phrases your customers
+use when they have the problem), then ask "run my scan", or schedule it:
+
+1. Claude reads X and LinkedIn with your signed-in browser when available,
+   otherwise web search (public LinkedIn search often lags; the digest says so).
+2. It checks both platforms every run. If one can't be read, the first line of
+   the digest tells you why and how to fix it.
+3. You get one digest: people to reply to (70+), competitor activity, trends,
+   and worth-a-look items, each linked to the exact post.
+4. Every reply is a **draft**. OpenGTM never posts, replies, likes, follows,
+   connects, or messages anyone.
+
+To run it every morning, ask Claude in the desktop app to "schedule my OpenGTM
+scan every day at 7am" (it uses the prompt in
+[`assets/scheduled-scan.md`](skills/open-gtm/assets/scheduled-scan.md)). A skill
+can't run on its own, so nothing runs daily until a scheduled task exists and has
+produced its first digest. Details: [docs/operating-modes.md](docs/operating-modes.md).
 
 ## How creator matching works
 
@@ -116,6 +142,9 @@ only) adds:
 - **Authorization with an audit log**: draft-only by default; spend and daily
   volume caps; expiry and one-command revoke; idempotent actions so a retry never
   sends twice; dry-run.
+- **Monitoring storage** (`open-gtm watch`): watchlist, scan records, cross-day
+  deduplication, signal scoring, the daily digest, and trend counts from recorded
+  scans only.
 - **A resumable research pipeline** with safe fetching, login/cookie/error page
   detection, deduplication, structured review, and honest coverage counts.
 
@@ -138,10 +167,10 @@ Generated and checked numbers, not goals.
 
 | Area | State |
 | --- | --- |
-| Portable skill | Complete: `SKILL.md` (184 body lines) + 17 reference modules + 13 templates + 4 fictional examples. Passes `open-gtm validate` |
-| Toolkit | Working CLI; 84 unit tests passing locally (macOS, Python 3.12). CI runs Linux/macOS/Windows × Python 3.10/3.12/3.13 |
+| Portable skill | Complete: `SKILL.md` (199 body lines) + 18 reference modules + 16 templates + 4 fictional examples. Passes `open-gtm validate` |
+| Toolkit | Working CLI, including `open-gtm watch` for monitoring; 102 unit tests passing locally (macOS, Python 3.12). CI runs Python 3.10–3.14 on Linux, plus Windows and macOS |
 | Integrations | **None live.** No sending, CRM, scheduling, ad, or search connector is bundled; those steps are manual or import-based ([docs/connectors.md](docs/connectors.md)) |
-| Model-based evals | 34 scenarios defined; harness written. **Not yet run** — it needs API credentials and costs money ([evals/README.md](evals/README.md)) |
+| Model-based evals | 42 scenarios defined; harness written. **Not yet run** — it needs API credentials and costs money ([evals/README.md](evals/README.md)) |
 | Research corpus | Seed register: 46 pages excerpt-reviewed in the original blueprint pass (not counted as accepted). Pipeline pilot: 12 pages fetched, 4 agent-reviewed, **3 accepted**, 1 rejected, 8 pending ([research/CORPUS_STATUS.md](research/CORPUS_STATUS.md)) |
 | Corpus targets | 5,000 accepted sources / 1,000 tools / 3,000 playbooks — **not reached**; shortfalls of 4,997 / 999 / 3,000 ([research/BACKLOG.md](research/BACKLOG.md)) |
 

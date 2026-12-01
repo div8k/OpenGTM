@@ -25,6 +25,26 @@ Example research run, capped and resumable:
 30 2 * * *  cd /path/to/open-gtm && .venv/bin/open-gtm research ingest --resume --max-sources 50 --max-requests 200 --max-runtime 900
 ```
 
+## Daily monitoring scans
+
+The monitoring scan (competitors, trends, people with a problem you solve) needs
+Claude to read X and LinkedIn, so it runs as a Claude task, not a plain cron job:
+
+- **Claude desktop app (recommended):** create a scheduled task, for example every
+  day at 7:00, using the prompt in `skills/open-gtm/assets/scheduled-scan.md`.
+  Scheduled tasks run on your computer, load skills from `~/.claude/skills`, and
+  can use the browser where you are signed in to X and LinkedIn. You can also ask
+  Claude: "Schedule my OpenGTM scan every day at 7am."
+- **Claude Code in a terminal:** a cron or launchd job that runs Claude Code
+  non-interactively with the same prompt. It can only use the tools that session
+  has (usually web search, which lags for LinkedIn).
+- **Cloud schedules** cannot use your signed-in browser, so they rely on web search.
+
+Each run reads the watchlist, covers the time since the last scan, records what it
+surfaced so the next run skips it, and delivers the digest. It never posts, replies,
+likes, follows, or messages. Check the first scheduled run's digest before relying
+on it.
+
 ## Authorized execution
 
 1. Grant a scope in your own words (`open-gtm auth grant ...`). Draft-only is the

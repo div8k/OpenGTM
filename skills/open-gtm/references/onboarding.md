@@ -4,7 +4,8 @@
 
 - **Inputs:** whatever the user gives: a sentence, a website, social links, files.
 - **Output:** a compact business brief (saved), a short list of key unknowns, and
-  one first useful deliverable.
+  one first useful deliverable. Guided onboarding also saves a voice profile and,
+  if wanted, a monitoring watchlist.
 - **Missing-information fallback:** proceed with labeled assumptions on low-impact
   gaps; ask only for facts that change the plan. No website, followers, or revenue
   figure is required.
@@ -20,6 +21,54 @@ Use the invitation in `SKILL.md` verbatim. Then offer two paths:
 - **Quick start:** "Tell me the one thing you want this week and I'll draft it now."
 - **Deeper audit:** "Or I can look at your site and profiles and map where customers
   get stuck." (uses `diagnosis.md`)
+
+## Guided onboarding (when the user asks to "onboard", "set up", or "get started")
+
+Run it in three short rounds. Each round asks at most three grouped questions,
+then shows what you captured before moving on. The user can stop after any round
+and still get a useful first deliverable.
+
+**Round 1 — The business (required).** What it sells, who buys it, what to improve
+first; website and social links; area served if local; rough budget and weekly
+hours. Read the website and public profiles before asking anything they already
+answer. Save the brief.
+
+**Round 2 — Voice and proof (recommended).** Three to ten writing samples the
+owner approves (posts, emails, messages to customers); real stories or results
+they can stand behind; claims they never want made. Build the voice profile
+(`assets/voice-profile.md`) and start the story ledger.
+
+**Round 3 — Monitoring (if they want competitor, trend, or problem-signal scans).**
+See "Monitoring setup" below. Save the watchlist.
+
+Finish with: the compact brief, the key unknowns, one first deliverable, and, if
+Round 3 ran, an offer to run the first scan now and to schedule it daily
+(`monitoring.md`, "Running it every day").
+
+## Monitoring setup
+
+Ask in one or two grouped questions:
+
+1. **Competitors:** "Which companies do your customers compare you with? Share
+   their names and, if you know them, their X and LinkedIn pages, plus any founders
+   or staff who post a lot."
+2. **Problem phrases and topics:** "How do customers describe the problem before
+   they find you? Paste a few real lines from emails, reviews, or calls if you
+   have them. And which topics in your space do you want to keep an eye on?"
+3. **Boundaries:** "Which regions matter, who should we ignore (vendors,
+   recruiters, students…), which proof points may replies use, and what time
+   should the daily scan run?"
+
+Then:
+
+- Look up competitor accounts only from what the user named, and show what you
+  found for confirmation. Never add a competitor or a person on your own guess.
+- Turn the customer's own words into five to fifteen problem phrases, and show
+  them for approval. Marketing language makes poor search terms.
+- Fill `assets/watchlist.md` (or `open-gtm watch setup` with the CLI) and save it
+  next to the brief.
+- Platforms default to both X and LinkedIn; ask only if the business clearly has
+  no audience on one of them.
 
 ## Question discipline
 

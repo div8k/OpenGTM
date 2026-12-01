@@ -13,4 +13,7 @@
   never guessed.
 - **Packaging guard.** Files marked `"private_state": true`, `.env` files, and
   likely secrets make packaging and the CI secret scan fail.
+- **Monitoring** stores post links, short summaries in Claude's own words, scores,
+  and engagement counts as seen, not full post text or scraped profiles. Personal
+  contact details of people who post are never collected.
 - **Examples** in this repository are fictional.

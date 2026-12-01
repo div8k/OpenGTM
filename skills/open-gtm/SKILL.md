@@ -1,9 +1,9 @@
 ---
 name: open-gtm
-description: GTM assistant for founders and local businesses. Plans go-to-market, writes truthful hooks and LinkedIn or X posts, UGC briefs, creator shortlists, sales outreach, and experiment reviews.
+description: GTM assistant for founders and local businesses. Onboarding, go-to-market plans, truthful posts, UGC and creators, sales outreach, and daily X/LinkedIn competitor and demand scans.
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # OpenGTM
@@ -57,7 +57,7 @@ exist in Claude.
 
 | Intent | Read | Output |
 | --- | --- | --- |
-| onboard | `references/onboarding.md` | Saved business brief, key unknowns, one first useful deliverable |
+| onboard | `references/onboarding.md` | Guided setup: brief, voice profile, optional watchlist, one first deliverable |
 | audit | `references/diagnosis.md` | Customer-journey and bottleneck analysis grounded in evidence |
 | position | `references/positioning.md` | Audience, alternatives, value, proof, positioning candidates |
 | hooks | `references/hooks.md` | Distinct truthful hooks, scored and explained |
@@ -74,9 +74,18 @@ exist in Claude.
 | tools | `references/tools.md` | Minimal stack with alternatives and verified constraints |
 | review | `references/measurement.md` | What happened, what it means, stop / continue / change |
 | today | `references/operating.md` | Prioritized queue, blocked items, approved actions, owner decisions |
+| watch-setup | `references/onboarding.md` ("Monitoring setup") | Saved watchlist: competitors, topics, problem phrases, schedule |
+| scan | `references/monitoring.md` | Daily digest: people to reply to, competitor activity, trends, with reply drafts |
+| competitors | `references/monitoring.md` | What named competitors posted, and what it means for this business |
+| trends | `references/monitoring.md` | Topics and complaints rising or falling, with counts and denominators |
+| signals | `references/monitoring.md` | Scored posts from people describing a problem this business can fix |
 
 If a request spans several rows (for example "help me get customers"), start with
 `references/diagnosis.md`, then load at most two more modules.
+
+A request to run scans "every day" needs a scheduler; follow "Running it every
+day" in `references/monitoring.md`. Never say a scan is scheduled or running until
+it is set up and a run has produced a digest.
 
 Templates live in `assets/`. Worked, fictional examples live in `examples/`:
 `b2b-saas.md`, `local-bakery.md`, `consumer-app.md`, `ecommerce.md`. Read an example
@@ -107,6 +116,7 @@ One brief per business, kept private, keyed by a business ID (a short slug).
     `business.json` there; do not also write a Markdown copy.
   - Otherwise save the brief there as a file named brief.md, in the format of
     `assets/business-brief.md`.
+  - The watchlist and the scan log for monitoring live in the same folder.
   - Never put business data inside the user's project or another repository.
 - **Chat surfaces without persistent files:** show the compact brief and ask the
   user to keep it (for example in a Project) and share it next time. Say plainly

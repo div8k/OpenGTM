@@ -59,6 +59,68 @@ open-gtm prospects move acme --to qualified --evidence "trigger: hiring a bookke
 open-gtm prospects list
 ```
 
+## Monitoring (competitors, trends, problem signals)
+
+The toolkit never reads X or LinkedIn itself. Claude scans with the session's tools
+(signed-in browser, or web search), then records what it found:
+
+```bash
+open-gtm watch setup watchlist.json          # competitors, topics, problem phrases, platforms, scan time
+open-gtm watch show
+open-gtm watch seen https://x.com/someone/status/1234567890123   # already surfaced?
+open-gtm watch record-scan scan.json         # validates, deduplicates across days
+open-gtm watch digest                        # Markdown digest of the latest scan
+open-gtm watch digest --json
+open-gtm watch trends --days 7
+```
+
+`watchlist.json` (fictional example):
+
+```json
+{
+  "platforms": {"x": true, "linkedin": true},
+  "competitors": [{"name": "RivalBooks", "x_handle": "rivalbooks",
+                   "linkedin_url": "https://www.linkedin.com/company/rivalbooks"}],
+  "topics": ["reconciliation", "month-end"],
+  "problem_phrases": ["bank lines don't match", "month-end takes forever"],
+  "regions": ["Canada"],
+  "proof_points": [],
+  "scan_time": "07:00"
+}
+```
+
+`scan.json` (fictional example):
+
+```json
+{
+  "scanned_at": "2026-11-30T12:05:00+00:00",
+  "platforms": {
+    "x": {"scanned": true, "searches": 6, "posts_opened": 40},
+    "linkedin": {"scanned": false, "reason": "signed out", "fix": "sign in to LinkedIn in the browser"}
+  },
+  "topic_counts": {"reconciliation": 7},
+  "below_threshold": 3,
+  "posts": [{
+    "permalink": "https://x.com/someone/status/1234567890123",
+    "kind": "signal",
+    "author_description": "bookkeeper at a small firm",
+    "summary": "Asks for a faster way to reconcile bank lines at month-end.",
+    "problem": "Month-end reconciliation takes a full day",
+    "topics": ["reconciliation"],
+    "score_breakdown": {"problem": 35, "buyer": 15, "intent": 15, "recency": 15, "reach": 10, "location": 5},
+    "reply_draft": "Matching by amount first, then date, clears most of these."
+  }]
+}
+```
+
+`kind` is `signal`, `competitor` (with `competitor` naming one from the watchlist),
+or `other`. Records are rejected when a link isn't a single post, a summary is
+missing or copied at length, engagement numbers have no `observed_at`, a score is
+out of range, an X reply draft is over 280 characters, two reply drafts are
+identical, a competitor post has a reply draft, or a post comes from a platform
+the scan says wasn't scanned. Scores: problem 35, buyer 20, intent 15, recency 15,
+reach 10, location 5; 70+ "reply to these", 50–69 "worth a look".
+
 ## Campaigns, tasks, experiments
 
 ```bash

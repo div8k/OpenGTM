@@ -7,7 +7,7 @@ Two kinds of checks, kept separate:
 | Deterministic | Schemas, deduplication, ranking, gates, path safety, counters, state transitions, authorization | `python -m unittest discover -s tests -t .` | Free |
 | Model-based | Does the skill's writing and advice meet each scenario's rubric? | `python evals/run_model_evals.py --run` | Paid API calls |
 
-`scenarios.json` holds 34 scenarios. Each has a rubric, blocking failures, and a
+`scenarios.json` holds 42 scenarios. Each has a rubric, blocking failures, and a
 `check` of `deterministic`, `model`, or `both`. Deterministic scenarios name the
 unit tests that cover them; `tests/test_evals.py` fails if a named test does not
 exist.
